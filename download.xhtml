@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>明途 · AI 导盲助手 离线版 v1.0.0 · Android 安装包下载</title>
+<style type="text/css">
+:root{--mint:#0f9d76;--mint2:#0b8a67;--mint3:#eaf9f2;--blue:#2f80ed;--ink:#102a33;--muted:#4e6672;--muted2:#6e8693;--line:#e2ecf3;--bg:#f3f8fc;--card:#ffffff;--amber:#b45309;--red:#c24146;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 8% 0%,rgba(15,157,118,.10),transparent 34%),radial-gradient(ellipse at 96% 16%,rgba(47,128,237,.10),transparent 36%),linear-gradient(180deg,#f9fcfe,#f1f7fb 55%,#f6fafc);min-height:100vh;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0 8px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#e9fbf4,#eef6ff);border:1px solid #cfeee2;color:var(--mint);font-size:18px;font-weight:800;box-shadow:0 6px 18px rgba(15,157,118,.10);}
+.brand b{display:block;font-size:15px;letter-spacing:.02em;}
+.brand small{display:block;font-size:10px;color:var(--muted2);letter-spacing:.12em;margin-top:1px;}
+.tag{font-size:11px;color:var(--mint);background:#f0fbf6;border:1px solid #cfeee2;border-radius:99px;padding:6px 12px;font-weight:600;}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:44px;align-items:center;padding:42px 0 30px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;color:var(--mint);font-weight:700;}
+.eyebrow i{width:18px;height:1px;background:var(--mint);display:inline-block;}
+h1{font-size:46px;line-height:1.14;letter-spacing:-.03em;margin:14px 0 12px;}
+h1 em{font-style:normal;background:linear-gradient(100deg,#0f9d76,#34d399 48%,#2f80ed);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.lede{font-size:14px;line-height:1.85;color:var(--muted);margin:0;max-width:560px;}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.badges span{font-size:11px;color:#33505c;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 11px;}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+.dl-btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px;border-radius:14px;background:var(--mint);color:#fff;font-size:15px;font-weight:700;border:none;box-shadow:0 12px 28px rgba(15,157,118,.24);transition:.18s;cursor:pointer;}
+.dl-btn:hover{background:var(--mint2);transform:translateY(-1px);}
+.dl-btn.alt{background:#fff;color:#145c49;border:1px solid #bfe8d9;box-shadow:0 8px 20px rgba(18,42,53,.06);font-weight:600;font-size:13px;}
+.dl-btn.alt:hover{background:#f5fcf9;}
+.dl-btn.is-busy{opacity:.75;pointer-events:none;}
+.meta{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:14px;font-size:11px;color:var(--muted2);}
+.meta b{color:#33505c;font-weight:600;}
+.phone-stage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;position:relative;}
+.phone{position:relative;width:258px;border:8px solid #dce8f2;border-radius:34px;overflow:hidden;background:#f8fbfe;box-shadow:0 0 0 1px #c7d7e3,0 2px 0 2px #eef4f9,0 30px 60px rgba(22,50,68,.18);}
+.screen{padding:16px 14px 18px;background:linear-gradient(180deg,#f7fcff,#eef8f4);}
+.screen-top{display:flex;justify-content:space-between;font-size:9px;color:#5b7280;padding:0 2px 10px;}
+.screen h3{margin:0 0 10px;font-size:13px;color:#102a33;}
+.risk{border-radius:14px;padding:12px;background:#fff1f0;border:1px solid #ffd1cd;margin-bottom:10px;}
+.risk small{display:block;font-size:9px;color:#b42318;letter-spacing:.08em;font-weight:700;}
+.risk b{display:block;font-size:16px;color:#c24146;margin:3px 0 2px;}
+.risk span{font-size:10px;color:#7a4a44;}
+.vision{height:128px;border-radius:14px;background:linear-gradient(160deg,#dff3ff,#e9fbf3);border:1px dashed #a9d9e8;position:relative;margin-bottom:10px;overflow:hidden;}
+.vision .box{position:absolute;left:34%;top:38%;width:34%;height:44%;border:2px solid #c24146;border-radius:6px;background:rgba(194,65,70,.08);}
+.vision .box i{position:absolute;top:-19px;left:-2px;font-style:normal;font-size:8px;background:#c24146;color:#fff;padding:2px 5px;border-radius:4px;white-space:nowrap;}
+.vision .lane{position:absolute;left:50%;bottom:0;width:2px;height:60%;background:repeating-linear-gradient(180deg,#f2b705 0,#f2b705 8px,transparent 8px,transparent 15px);}
+.chips{display:flex;gap:6px;}
+.chips span{flex:1;text-align:center;font-size:9px;padding:6px 2px;border-radius:8px;background:#fff;border:1px solid var(--line);color:#4e6672;}
+.phone-caption{font-size:10px;color:var(--muted2);letter-spacing:.06em;margin:2px 0 0;}
+.section{padding:8px 0 4px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 0;}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(18,42,53,.045);}
+.card h2{font-size:15px;margin:0 0 12px;letter-spacing:-.01em;}
+.feat{margin:0;padding:0;list-style:none;}
+.feat li{display:flex;gap:10px;font-size:11.5px;line-height:1.75;color:var(--muted);margin:0 0 10px;}
+.feat li:last-child{margin-bottom:0;}
+.feat .ic{flex:0 0 26px;height:26px;border-radius:8px;background:var(--mint3);border:1px solid #cdeee2;display:grid;place-items:center;font-size:13px;}
+.feat b{color:#27434e;}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;}
+.steps li{counter-increment:s;position:relative;padding-left:30px;font-size:11.5px;line-height:1.75;color:var(--muted);margin:0 0 10px;}
+.steps li:last-child{margin-bottom:0;}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--mint3);color:var(--mint);font-size:9px;font-weight:700;display:grid;place-items:center;border:1px solid #cdeee2;}
+.steps b{color:#27434e;font-weight:600;}
+table{width:100%;border-collapse:collapse;font-size:11.5px;}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--muted);}
+th{width:84px;color:#33505c;font-weight:600;}
+td code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;color:#145c49;word-break:break-all;}
+.warn{grid-column:1 / -1;background:linear-gradient(120deg,#fffaf1,#fffdf8);border-color:#f3dfba;}
+.warn h2{color:#92400e;}
+.warn p{color:#7c5a22;font-size:11.5px;line-height:1.8;margin:0;}
+.warn strong{color:#92400e;}
+.note{font-size:10.5px;line-height:1.8;color:var(--muted2);text-align:center;padding:22px 0 36px;}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);background:#12313b;color:#fff;font-size:11.5px;padding:10px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.22s;z-index:50;box-shadow:0 12px 30px rgba(18,42,53,.25);}
+.toast.is-show{opacity:1;transform:translate(-50%,0);}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:24px;padding-top:26px;}.phone-stage{order:-1;}.phone{width:210px;}h1{font-size:34px;}.cards{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">明</div>
+      <div><b>明途 · AI 导盲助手</b><small>MINGTU AI GUIDE</small></div>
+    </div>
+    <div class="tag">离线版 v1.0.0</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><i></i> OFFLINE ANDROID APP · v1.0.0</div>
+      <h1>明途 <em>AI 导盲助手</em></h1>
+      <p class="lede">把 YOLOv8n 识别模型、ONNX Runtime 推理引擎、风险决策引擎、SQLite 数据库与语音播报全部打包进安装包。装上即可用，<b>不需要连接电脑，也不需要服务器，飞行模式下照样识别</b>。</p>
+      <div class="badges"><span>完全离线</span><span>模型内置</span><span>分级预警</span><span>语音播报</span><span>本地记录</span></div>
+      <div class="cta">
+        <button type="button" class="dl-btn" id="fastBtn">⬇ 立即下载 APK（高速线路）</button>
+        <a class="dl-btn alt" href="https://github.com/zmf-406/mingtu-guide/releases/download/v1.0.0/MingTu-AI-Guide-offline-v1.0.0.apk">GitHub 备用线路</a>
+      </div>
+      <div class="meta"><span>安装包大小 <b>约 43.7 MB</b></span><span>系统要求 <b>Android 7.0 及以上</b></span><span>版本 <b>v1.0.0 离线版</b></span></div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone">
+        <div class="screen">
+          <div class="screen-top"><span>9:41</span><span>离线模式 · 已就绪</span></div>
+          <h3>实时避障</h3>
+          <div class="risk"><small>危险 · 请立即停下</small><b>前方 1.8 米有障碍物</b><span>置信度 92% · 建议向左绕行 0.6 米</span></div>
+          <div class="vision"><div class="box"><i>障碍物 92%</i></div><div class="lane"></div></div>
+          <div class="chips"><span>语音播报</span><span>震动提醒</span><span>本地记录</span></div>
+        </div>
+      </div>
+      <p class="phone-caption">离线端侧推理 · 无网络可用</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="cards">
+      <div class="card">
+        <h2>核心功能</h2>
+        <ul class="feat">
+          <li><span class="ic">👁</span><div><b>端侧 AI 障碍物识别</b>：内置 YOLOv8n（ONNX）模型与 ONNX Runtime，手机本地完成推理，不联网、不上传照片。</div></li>
+          <li><span class="ic">⚠</span><div><b>四级风险预警</b>：按距离与行走走廊划分为危险 / 警告 / 留意 / 安全，危险时立即语音打断播报。</div></li>
+          <li><span class="ic">🔊</span><div><b>语音播报与震动</b>：实时播报障碍物类别、距离与绕行方向，支持语速调节、夜间模式与震动提醒。</div></li>
+          <li><span class="ic">🛣</span><div><b>盲道偏移与可通行空间</b>：估算盲道中心偏移方向，给出向左 / 向右绕行建议与可通行宽度。</div></li>
+          <li><span class="ic">🗄</span><div><b>本地 SQLite 数据库</b>：检测记录、出行会话、统计、高频风险点、紧急联系人与 SOS 全部存在手机本地。</div></li>
+          <li><span class="ic">🚨</span><div><b>紧急求助</b>：一键 SOS，自动记录位置与时间，播报求助信息并通知预设联系人。</div></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>安装步骤</h2>
+        <ol class="steps">
+          <li><b>点击「立即下载 APK」</b>，浏览器开始下载 <code>明途AI导盲助手-离线版-v1.0.0.apk</code>（约 43.7 MB，不是压缩包）。</li>
+          <li>下载完成后在通知栏或「文件管理」里点击安装包；如系统提示「未知来源应用」，请允许浏览器安装未知应用。</li>
+          <li>安装完成，打开「明途 AI 导盲助手」。<b>无需填写任何服务器地址</b>，首次启动会在手机本地自动建库并写入演示数据。</li>
+          <li>开启相机权限与语音播报权限，即可开始实时避障；室内、飞行模式、无网络环境下都能完整使用。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>版本信息</h2>
+        <table>
+          <tr><th>版本</th><td>v1.0.0 离线版（versionCode 2）</td></tr>
+          <tr><th>安装包</th><td>MingTu-AI-Guide-offline-v1.0.0.apk · 45,772,315 字节（约 43.7 MB）</td></tr>
+          <tr><th>包名</th><td><code>com.mingtu.guide</code></td></tr>
+          <tr><th>系统要求</th><td>Android 7.0 及以上（minSdk 24 / targetSdk 34）</td></tr>
+          <tr><th>CPU 架构</th><td>arm64-v8a · armeabi-v7a</td></tr>
+          <tr><th>内置组件</th><td>YOLOv8n ONNX 模型（12.6 MB）· ONNX Runtime Android 1.20 · 风险决策引擎 · SQLite · 离线语音</td></tr>
+          <tr><th>SHA-256</th><td><code>4A8836C46775F54A581EFE72206631FBF5CF8BE8A1FF2BC113158E7A3EFF549F</code></td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>下载线路说明</h2>
+        <p style="font-size:11.5px;line-height:1.8;color:#4e6672;margin:0 0 10px;">主按钮「高速线路」调用国内 CDN 直链并自动保存为 <code>.apk</code> 文件名；若线路拥堵会自动切换到 GitHub Release 备用线路。两条线路文件完全一致，可用上表 SHA-256 校验。</p>
+        <table>
+          <tr><th>高速线路</th><td><code>https://aka.doubaocdn.com/s/wvuNc2Ufvp</code></td></tr>
+          <tr><th>备用线路</th><td><code>https://github.com/zmf-406/mingtu-guide/releases/download/v1.0.0/MingTu-AI-Guide-offline-v1.0.0.apk</code></td></tr>
+          <tr><th>源码包</th><td>已通过对话文件交付：<code>明途AI导盲助手-离线版-源码.zip</code></td></tr>
+        </table>
+      </div>
+
+      <div class="card warn">
+        <h2>注意事项</h2>
+        <p><strong>1.</strong> 本安装包为学习 / 演示用途的自签名包，上架应用商店需要更换正式签名证书。<strong>2.</strong> 识别与距离估算结果仅供参考，实际出行请结合盲杖、导盲犬与周围环境判断，夜间、雨天或强光逆光环境下请降低行走速度。<strong>3.</strong> 首次启动会解压模型并在本地建库，可能需要数秒，请耐心等待。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">明途 · AI 导盲助手 离线版 v1.0.0 · 安装即用，无需连接电脑与服务器</div>
+</div>
+
+<div class="toast" id="toast">已开始下载</div>
+
+<script type="text/javascript">
+//<![CDATA[
+(function(){
+  var CDN = "https://aka.doubaocdn.com/s/wvuNc2Ufvp";
+  var GH = "https://github.com/zmf-406/mingtu-guide/releases/download/v1.0.0/MingTu-AI-Guide-offline-v1.0.0.apk";
+  var FNAME = "明途AI导盲助手-离线版-v1.0.0.apk";
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    if(!toastEl){ return; }
+    toastEl.textContent = msg;
+    toastEl.className = "toast is-show";
+    if(toastTimer){ clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function(){ toastEl.className = "toast"; }, 3200);
+  }
+  var btn = document.getElementById("fastBtn");
+  if(btn){
+    btn.addEventListener("click", function(){
+      var original = btn.textContent;
+      btn.className = "dl-btn is-busy";
+      btn.textContent = "正在准备安装包，请稍候…";
+      toast("正在连接高速线路…");
+      fetch(CDN, { mode: "cors" }).then(function(r){
+        if(!r.ok){ throw new Error("http " + r.status); }
+        return r.blob();
+      }).then(function(blob){
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = FNAME;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode){ a.parentNode.removeChild(a); } }, 5000);
+        btn.className = "dl-btn";
+        btn.textContent = original;
+        toast("已开始下载：" + FNAME);
+      }).catch(function(){
+        btn.className = "dl-btn";
+        btn.textContent = original;
+        toast("高速线路繁忙，已切换 GitHub 备用线路…");
+        window.location.href = GH;
+      });
+    });
+  }
+})();
+//]]>
+</script>
+</body>
+</html>
