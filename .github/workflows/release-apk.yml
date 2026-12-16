@@ -1,0 +1,32 @@
+name: release-apk
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch APK from build storage
+        run: |
+          curl -L --fail --retry 3 --retry-delay 2 -o "MingTu-AI-Guide-offline-v1.0.0.apk" "https://aka.doubaocdn.com/s/wvuNc2Ufvp"
+          ls -l "MingTu-AI-Guide-offline-v1.0.0.apk"
+          echo "4a8836c46775f54a581efe72206631fbf5cf8be8a1ff2bc113158e7a3eff549f  MingTu-AI-Guide-offline-v1.0.0.apk" | sha256sum -c -
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.0.0 "MingTu-AI-Guide-offline-v1.0.0.apk" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create v1.0.0 "MingTu-AI-Guide-offline-v1.0.0.apk" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "明途 · AI 导盲助手 离线版 v1.0.0" \
+              --notes "完全离线 APK：内置 YOLOv8n ONNX 模型 + ONNX Runtime Android + 风险决策引擎 + SQLite + 离线语音。安装即用，无需连接电脑与服务器。\n\n- 大小：45,772,315 字节（约 43.7 MB）\n- 包名：com.mingtu.guide\n- 系统：Android 7.0+（minSdk 24 / targetSdk 34）\n- 架构：arm64-v8a / armeabi-v7a\n- SHA-256：4A8836C46775F54A581EFE72206631FBF5CF8BE8A1FF2BC113158E7A3EFF549F\n- 下载页：https://testingcf.jsdelivr.net/gh/zmf-406/mingtu-guide@main/download.xhtml" \
+              --latest
+          fi
